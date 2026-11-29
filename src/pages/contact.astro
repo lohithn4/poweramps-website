@@ -9,6 +9,7 @@ import { fullAddress, directionsUrl } from '../lib/location';
 import { extraContacts, whatsappOwner } from '../lib/contacts';
 
 const a = site.address;
+const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin'; label: string; url: string }[];
 ---
 <Base
   fullTitle={`Contact ${(site as any).shortName || site.name}, ${a.city}: Electrical Panel Quotation & Enquiry`}
@@ -76,6 +77,17 @@ const a = site.address;
           <div><h3>IndiaMART</h3><p>View our verified supplier profile</p></div>
         </a>
 
+        {social.length > 0 && (
+          <div class="info-card follow">
+            <div><h3>Follow us</h3><p>News, projects and panels we've built</p></div>
+            <div class="follow__links">
+              {social.map((s) => (
+                <a href={s.url} target="_blank" rel="noopener me" aria-label={`${site.shortName ?? site.name} on ${s.label}`} title={s.label}><Icon name={s.id} size={20} /></a>
+              ))}
+            </div>
+          </div>
+        )}
+
         <LocationMap />
       </aside>
     </div>
@@ -110,6 +122,10 @@ const a = site.address;
     background: var(--action-050); color: var(--action);
   }
   .info-card a:not(.info-card) { color: inherit; }
+  .follow { align-items: center; justify-content: space-between; }
+  .follow__links { display: flex; gap: 10px; flex: none; }
+  .info-card .follow__links a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--action-050); color: var(--action); transition: background .2s, color .2s; }
+  .info-card .follow__links a:hover { background: var(--action); color: #fff; }
   .info-card .info-card__wa { color: #1f9d55; font-weight: 600; }
   .info-card__icon--wa { background: rgb(31 157 85 / 12%); color: #1f9d55; }
   .info-card h3 { font-size: 16px; font-stretch: 100%; }

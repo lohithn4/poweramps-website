@@ -93,6 +93,10 @@
   "cin": "U31501KA2013PTC070871",
   "iec": "AAHCP3915D",
   "indiamart": "https://www.indiamart.com/powerampstechnology/",
+  "social": [
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/poweramps-technology-pvt-ltd-882b68bb" },
+    { "id": "x", "label": "X", "url": "https://x.com/poweramps1" }
+  ],
   "formEndpoint": "",
   "showPrices": false,
   "map": {

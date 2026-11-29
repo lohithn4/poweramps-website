@@ -316,6 +316,15 @@ collections:
           - { label: CIN, name: cin, widget: string }
           - { label: IEC, name: iec, widget: string }
           - { label: IndiaMART URL, name: indiamart, widget: string }
+          - label: Social profiles
+            name: social
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Network, name: id, widget: select, options: [{ label: LinkedIn, value: linkedin }, { label: X (Twitter), value: x }] }
+              - { label: Label, name: label, widget: string, hint: "e.g. LinkedIn" }
+              - { label: Profile URL, name: url, widget: string }
           - { label: Form endpoint (optional), name: formEndpoint, widget: string, required: false, hint: "Paste a Formspree URL to receive enquiries by email. Leave empty to use email / WhatsApp links." }
           - { label: Show prices, name: showPrices, widget: boolean, default: false }
           - label: Industries served

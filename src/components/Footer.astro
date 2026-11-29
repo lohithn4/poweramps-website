@@ -16,6 +16,7 @@ const hasProjects = (await getProjects()).length > 0;
 // Floating 'Build your panel' button on public pages (not on the builder, account, staff or editor pages).
 const showFab = !/\/(build|portal|staff|admin)(\/|$)/.test(Astro.url.pathname);
 const a = site.address;
+const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin'; label: string; url: string }[];
 ---
 <footer class:list={["footer blueprint on-dark", { "footer--fab": showFab }]}>
   <div class="wrap">
@@ -30,6 +31,13 @@ const a = site.address;
           {site.email && <a href={`mailto:${site.email}`}><Icon name="mail" size={16} />{site.email}</a>}
           <a href={site.indiamart} target="_blank" rel="noopener"><Icon name="external" size={16} />View us on IndiaMART</a>
         </div>
+        {social.length > 0 && (
+          <div class="footer__social">
+            {social.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener me" aria-label={`${site.shortName ?? site.name} on ${s.label}`} title={s.label}><Icon name={s.id} size={18} /></a>
+            ))}
+          </div>
+        )}
       </div>
 
       <div>
@@ -125,6 +133,9 @@ const a = site.address;
   .footer__contact { display: grid; gap: 8px; margin-top: 16px; }
   .footer__contact a { display: inline-flex; align-items: center; gap: 10px; color: #dfe5f2; width: fit-content; }
   .footer__contact a:hover { color: #fff; }
+  .footer__social { display: flex; gap: 10px; margin-top: 14px; }
+  .footer__social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); color: #dfe5f2; transition: background .2s, color .2s, border-color .2s; }
+  .footer__social a:hover { background: #fff; color: var(--navy-900); border-color: #fff; }
   .footer__h {
     font-family: var(--font-mono);
     font-size: 12px;
