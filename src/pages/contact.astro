@@ -9,7 +9,7 @@ import { fullAddress, directionsUrl } from '../lib/location';
 import { extraContacts, whatsappOwner } from '../lib/contacts';
 
 const a = site.address;
-const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin'; label: string; url: string }[];
+const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin' | 'facebook'; label: string; url: string }[];
 ---
 <Base
   fullTitle={`Contact ${(site as any).shortName || site.name}, ${a.city}: Electrical Panel Quotation & Enquiry`}

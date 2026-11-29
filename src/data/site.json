@@ -95,6 +95,7 @@
   "indiamart": "https://www.indiamart.com/powerampstechnology/",
   "social": [
     { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/company/poweramps-technology/" },
+    { "id": "facebook", "label": "Facebook", "url": "https://www.facebook.com/poweramps.technology" },
     { "id": "x", "label": "X", "url": "https://x.com/poweramps1" }
   ],
   "formEndpoint": "",

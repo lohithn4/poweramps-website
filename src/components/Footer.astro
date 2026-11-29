@@ -16,7 +16,7 @@ const hasProjects = (await getProjects()).length > 0;
 // Floating 'Build your panel' button on public pages (not on the builder, account, staff or editor pages).
 const showFab = !/\/(build|portal|staff|admin)(\/|$)/.test(Astro.url.pathname);
 const a = site.address;
-const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin'; label: string; url: string }[];
+const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin' | 'facebook'; label: string; url: string }[];
 ---
 <footer class:list={["footer blueprint on-dark", { "footer--fab": showFab }]}>
   <div class="wrap">

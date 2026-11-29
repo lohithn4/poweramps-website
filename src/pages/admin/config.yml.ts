@@ -322,7 +322,7 @@ collections:
             required: false
             summary: "{{fields.label}}"
             fields:
-              - { label: Network, name: id, widget: select, options: [{ label: LinkedIn, value: linkedin }, { label: X (Twitter), value: x }] }
+              - { label: Network, name: id, widget: select, options: [{ label: LinkedIn, value: linkedin }, { label: Facebook, value: facebook }, { label: X (Twitter), value: x }] }
               - { label: Label, name: label, widget: string, hint: "e.g. LinkedIn" }
               - { label: Profile URL, name: url, widget: string }
           - { label: Form endpoint (optional), name: formEndpoint, widget: string, required: false, hint: "Paste a Formspree URL to receive enquiries by email. Leave empty to use email / WhatsApp links." }
