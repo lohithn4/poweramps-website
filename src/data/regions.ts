@@ -23,6 +23,11 @@ export interface Region {
   faqTitle: string;
   faqs: Faq[];
   areaServed: Record<string, unknown>[];
+  /** Optional "areas we serve" block (local pages only). */
+  areas?: { title: string; intro: string; list: string[] };
+  /** Show published clients whose city is one of these. */
+  clientCities?: string[];
+  clientsTitle?: string;
 }
 
 const brand = (site as any).shortName || site.name;
@@ -57,9 +62,21 @@ export const REGIONS: Region[] = [
       { q: 'Can I visit your works before ordering?', a: `Yes. You can see panels being built, inspect finished panels before dispatch and meet our engineers to discuss your project.${callToFix}` },
       { q: 'Do you install and service panels at sites in Bangalore / Bengaluru?', a: 'Yes. Along with manufacturing, our team handles installation, commissioning and maintenance of the panels we supply.' },
       { q: 'Do you make electrical control panels and panel boards in Bangalore?', a: `Yes. ${brand} makes electric control panels (PLC, VFD, MCC, AMF, fire pump, STP and RO) and LT power distribution panel boards at our Bengaluru works, each built to order and factory tested.`, link: { href: url('/control-panel-manufacturer/'), text: 'Control panels we make' } },
+      { q: 'Which parts of Bangalore do you supply panels to?', a: 'All of Bengaluru (Bangalore) and its industrial areas: Peenya, Bommasandra, Jigani, Electronic City, Whitefield, Hoskote, Doddaballapur, Nelamangala, Bidadi, Harohalli and more. Our works are on Kanakapura Road, so south Bangalore sites are especially close.' },
       { q: 'How do I get a quotation for an electrical panel in Bengaluru?', a: 'Build your panel online with our electric panel builder, or send your single-line diagram, BOQ or motor list. Our engineers reply with a quotation, usually within 1–2 working days.', link: buildLink },
     ],
     areaServed: [{ '@type': 'City', name: 'Bengaluru', alternateName: 'Bangalore' }],
+    areas: {
+      title: 'Areas we serve in Bangalore / Bengaluru',
+      intro: `From our works on Kanakapura Road we supply, install and service panels at factories, plants and buildings across Bengaluru (Bangalore) and its industrial areas, including:`,
+      list: [
+        'Peenya Industrial Area', 'Bommasandra', 'Jigani', 'Electronic City', 'Bommanahalli', 'Whitefield',
+        'Hoskote', 'Doddaballapur', 'Nelamangala', 'Dobbaspet', 'Bidadi', 'Harohalli',
+        'Kanakapura Road', 'J.C. Industrial Area', 'Attibele', 'Yeshwanthpur', 'Rajajinagar', 'Mysore Road',
+      ],
+    },
+    clientCities: ['Bengaluru', 'Bangalore', 'Karnataka'],
+    clientsTitle: 'Some of our clients in Bengaluru and Karnataka',
   },
   {
     slug: 'karnataka',

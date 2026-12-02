@@ -11,6 +11,7 @@ import { faqJsonLd } from '../data/faqs';
 import { REGIONS, regionHref, type Region } from '../data/regions';
 import { directionsUrl, openMapUrl } from '../lib/location';
 import { url } from '../lib/url';
+import { getClients } from '../lib/clients';
 
 export function getStaticPaths() {
   return REGIONS.map((r) => ({ params: { region: r.slug }, props: { r } }));
@@ -27,6 +28,10 @@ const types = SPECIFIC_TYPES;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const others = REGIONS.filter((o) => o.slug !== r.slug);
 const faqs = r.faqs;
+const reviewUrl: string = (site as any).reviewUrl || '';
+const localClients = r.clientCities
+  ? (await getClients()).filter((c) => c.data.city && r.clientCities!.includes(c.data.city))
+  : [];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -89,6 +94,17 @@ const jsonLd = {
     </div>
   </section>
 
+  {r.areas && (
+    <section class="section--tight bl-areas">
+      <div class="wrap">
+        <span class="eyebrow">Service area</span>
+        <h2 class="bl-h2">{r.areas.title}</h2>
+        <p class="bl-intro">{r.areas.intro}</p>
+        <ul class="bl-chips">{r.areas.list.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
   <section class="section bl-paper">
     <div class="wrap bl-two">
       <div>
@@ -118,11 +134,23 @@ const jsonLd = {
         <div class="bl-actions">
           <a class="btn btn--primary" href={directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={18} />Get directions</a>
           <a class="btn btn--ghost bl-ghost" href={openMapUrl} target="_blank" rel="noopener">Open in Google Maps <Icon name="external" size={16} /></a>
+          {reviewUrl && <a class="btn btn--ghost bl-ghost" href={reviewUrl} target="_blank" rel="noopener"><Icon name="star" size={16} />Review us on Google</a>}
         </div>
       </div>
       <LocationMap ratio="16 / 10" />
     </div>
   </section>
+
+  {localClients.length > 0 && (
+    <section class="section--tight bl-clients">
+      <div class="wrap">
+        <span class="eyebrow">Clients</span>
+        <h2 class="bl-h2">{r.clientsTitle}</h2>
+        <ul class="bl-chips">{localClients.map((c) => <li>{c.data.name}</li>)}</ul>
+        <p class="bl-more"><a href={url('/clients/')}>All clients →</a></p>
+      </div>
+    </section>
+  )}
 
   <Faq eyebrow={`${r.place} FAQ`} title={r.faqTitle} faqs={faqs} />
 
@@ -153,6 +181,9 @@ const jsonLd = {
   .bl-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .bl-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
   .bl-list :global(svg) { flex: none; margin-top: 3px; color: var(--action); }
+  .bl-intro { margin: 0 0 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; max-width: 75ch; }
+  .bl-more { margin-top: 10px; font-size: 14.5px; }
+  .bl-more a { color: var(--action); font-weight: 600; }
   .bl-addr { font-style: normal; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
   .bl-ghost { color: var(--ink); border-color: var(--line-2); }
   @media (max-width: 900px) { .bl-two { grid-template-columns: minmax(0, 1fr); } }

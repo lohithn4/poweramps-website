@@ -29,6 +29,7 @@ const social = ((site as any).social ?? []) as { id: 'x' | 'linkedin' | 'faceboo
           {extraContacts.map((c) => <a href={c.tel} title={`${c.name}${c.role ? `, ${c.role}` : ''}`}><Icon name="phone" size={16} />{c.phone} ({c.name})</a>)}
           {site.whatsapp && <a href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />{whatsappOwner ? `WhatsApp ${whatsappOwner.name}` : `WhatsApp ${site.whatsapp}`}</a>}
           {site.email && <a href={`mailto:${site.email}`}><Icon name="mail" size={16} />{site.email}</a>}
+          {(site as any).reviewUrl && <a href={(site as any).reviewUrl} target="_blank" rel="noopener"><Icon name="star" size={16} />Review us on Google</a>}
           <a href={site.indiamart} target="_blank" rel="noopener"><Icon name="external" size={16} />View us on IndiaMART</a>
         </div>
         {social.length > 0 && (

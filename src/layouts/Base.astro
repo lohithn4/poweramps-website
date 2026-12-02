@@ -80,6 +80,7 @@ const org = {
   })(),
   areaServed: [
     { '@type': 'City', name: site.address.city, ...(site.address.city === 'Bengaluru' ? { alternateName: 'Bangalore' } : {}) },
+    { '@type': 'State', name: site.address.state },
     { '@type': 'Country', name: 'India' },
   ],
   makesOffer: { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom electric panel builder (online)', url: new URL(url('/build/'), Astro.site).href } },
